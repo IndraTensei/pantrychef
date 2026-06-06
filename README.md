@@ -17,6 +17,12 @@ A beautifully themed CLI recipe suggestion engine that matches recipes to the in
 - **💾 JSON output mode** — pipe results into scripts or other tools
 - **🧩 Zero dependencies** — just Python 3.10+, no pip installs needed
 - **🌈 Interactive & CLI modes** — use it conversationally or in one-liners
+- **🛒 Shopping List Generator** — auto-generate consolidated shopping lists from what you're missing
+- **👥 Recipe Scaling** — scale any recipe to N servings with `--serves`
+- **🔥 Calorie Estimates** — per-serving calorie info and `--max-calories`/`--min-calories` filters
+- **📅 Recipe of the Day** — deterministic daily pick with `--daily`
+- **⚡ Config Profiles** — save your staples & exclusions in `~/.pantrychef.json`
+- **🏷️ v2.0.0** — latest version
 
 ---
 
@@ -84,7 +90,88 @@ $ pantrychef --list
 
 # JSON output for scripting
 $ pantrychef --json chicken,eggs,rice | jq '.[0].name'
+
+# Scale recipe to 6 servings
+$ pantrychef chicken,rice --serves 6
+
+# Filter by calorie range
+$ pantrychef --max-calories 400 chicken
+$ pantrychef --min-calories 300 --max-calories 500 rice
+
+# Generate a shopping list
+$ pantrychef --shopping-list chicken,rice,garlic
+
+# Recipe of the day
+$ pantrychef --daily
+
+# Recipe of the day, scaled
+$ pantrychef --daily --serves 6
 ```
+
+### Shopping List Mode
+
+```bash
+$ pantrychef --shopping-list chicken,rice
+
+  🛒 SHOPPING LIST
+  ──────────────────────────────────
+  (Missing ingredients from top 5 recipe matches)
+
+  ☐ ginger  ●● (2 recipes)
+  ☐ sesame oil  ●●● (3 recipes)
+  ☐ bell pepper  ●● (2 recipes)
+  ☐ onion  ● (1 recipe)
+```
+
+### Calorie Filtering
+
+```bash
+# Only show recipes under 400 calories per serving
+$ pantrychef --max-calories 400 chicken,rice
+
+# Calorie range: 300-500 per serving
+$ pantrychef --min-calories 300 --max-calories 500
+```
+
+### Recipe of the Day
+
+```bash
+$ pantrychef --daily
+
+  📅 RECIPE OF THE DAY
+  Saturday, June 06, 2026
+  ──────────────────────────────────────────────────────
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🍝  Classic Spaghetti Carbonara
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🕐 Time: 20 min  |  📊 Difficulty: Easy  |  📂 Category: Dinner
+  🔥 Cal: ~650/serving
+
+  👥 Servings: 4
+  ...
+```
+
+### Pantry Profile (Config)
+
+Set up your default pantry staples and exclusions:
+
+```bash
+$ pantrychef --config
+
+  🛠️  PantryChef Config Setup
+  Config will be saved to: /home/user/.pantrychef.json
+
+  🚫 Ingredients to always exclude (comma-separated, or Enter to skip): cilantro,olives
+  ⭐ Favorite/pantry staples (comma-separated, or Enter to skip): garlic,olive oil,salt,pepper
+  🥗 Dietary preference (vegetarian/vegan/none): none
+  👥 Default servings (number, or Enter for 4):
+
+  ✅ Config saved to /home/user/.pantrychef.json
+```
+
+In interactive mode, type `config` at any time to reconfigure.
 
 ### Example Output
 
@@ -95,6 +182,8 @@ $ pantrychef --json chicken,eggs,rice | jq '.[0].name'
   ──────────────────────────────────────────────────
   Category: Dinner   Time: 25 min   Difficulty: Medium
   Match: [████████████░░░░░░░░] 62%  (5/8 ingredients)
+  👥 Servings: 4
+  🔥 Calories: ~480/serving
   ✅ Have: chicken breast, rice, garlic, soy sauce, onion
   🛒 Need: ginger, bell pepper, sesame oil
   🏷️  Tags: asian, protein, quick, healthy
@@ -103,6 +192,8 @@ $ pantrychef --json chicken,eggs,rice | jq '.[0].name'
   ──────────────────────────────────────────────────
   Category: Dinner   Time: 10 min   Difficulty: Easy
   Match: [████████████████░░░░] 75%  (6/8 ingredients)
+  👥 Servings: 4
+  🔥 Calories: ~420/serving
   ✅ Have: rice, egg, soy sauce, garlic, green onion, carrot
   🛒 Need: sesame oil, frozen peas
   🏷️  Tags: asian, quick, comfort food, leftover-friendly
@@ -131,6 +222,9 @@ PantryChef uses a **fuzzy matching engine** to compare your ingredients against 
 3. **Word overlap** — `"bell pepper"` matches `"pepper"`
 4. **Match scoring** — recipes ranked by percentage of ingredients you have
 5. **Exclusion filtering** — recipes containing excluded ingredients are flagged
+6. **Calorie filtering** — optionally filter by calorie range
+7. **Recipe scaling** — automatically adjusts servings and time estimates
+8. **Shopping list** — consolidates missing ingredients across top matches
 
 ---
 
@@ -153,6 +247,8 @@ Each recipe follows this structure:
     "category": "Dinner",
     "time": "20 min",
     "difficulty": "Easy",
+    "servings": 4,
+    "calories_per_serving": 450,
     "ingredients": ["ingredient1", "ingredient2"],
     "steps": ["Step 1...", "Step 2..."],
     "tags": ["tag1", "tag2"],
@@ -173,3 +269,19 @@ MIT License — use it, modify it, share it. Just be awesome.
 - Built with ❤️ and an empty fridge
 - Inspired by the eternal question: *"What's for dinner?"*
 - No food was wasted in the making of this tool (we used the recipes!)
+
+---
+
+## 📋 Changelog
+
+### v2.0.0
+- ✨ **Shopping List Generator** — `--shopping-list` flag consolidates missing ingredients
+- ✨ **Recipe Scaling** — `--serves N` scales recipes to any number of servings
+- ✨ **Calorie Info** — per-serving calorie estimates + `--max-calories`/`--min-calories` filters
+- ✨ **Recipe of the Day** — `--daily` shows a deterministic recipe based on today's date
+- ✨ **Config Profiles** — `--config` saves staples/exclusions to `~/.pantrychef.json`
+- ✨ **Version flag** — `--version` shows current version
+- 📝 Updated README with all new features
+
+### v1.0.0
+- Initial release with 20 recipes, fuzzy matching, interactive/CLI modes, JSON output

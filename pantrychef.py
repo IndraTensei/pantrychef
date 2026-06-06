@@ -2,25 +2,41 @@
 """
 PantryChef — Turn what you have into what you crave.
 A CLI recipe suggestion engine based on pantry ingredients.
+
+Version: 2.0.0
 """
 
 import json
 import random
 import sys
 import os
+import hashlib
+from datetime import date
 from pathlib import Path
 from difflib import SequenceMatcher
+from collections import Counter
+
+# ---------------------------------------------------------------------------
+# Version
+# ---------------------------------------------------------------------------
+
+__version__ = "2.0.0"
+__author__ = "IndraTensei"
 
 # ---------------------------------------------------------------------------
 # Built-in recipe database
 # ---------------------------------------------------------------------------
 
+# Default servings for each recipe (used for scaling)
+# Calorie estimates per serving
 RECIPES = [
     {
         "name": "Classic Spaghetti Carbonara",
         "category": "Dinner",
         "time": "20 min",
         "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 650,
         "ingredients": ["spaghetti", "eggs", "bacon", "parmesan", "garlic", "black pepper"],
         "steps": [
             "Boil salted water and cook spaghetti according to package directions.",
@@ -38,6 +54,8 @@ RECIPES = [
         "category": "Breakfast",
         "time": "15 min",
         "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 320,
         "ingredients": ["flour", "eggs", "milk", "sugar", "butter", "baking powder", "vanilla"],
         "steps": [
             "Mix flour, sugar, baking powder in a bowl.",
@@ -55,6 +73,8 @@ RECIPES = [
         "category": "Dinner",
         "time": "25 min",
         "difficulty": "Medium",
+        "servings": 4,
+        "calories_per_serving": 480,
         "ingredients": ["chicken breast", "soy sauce", "garlic", "ginger", "bell pepper", "onion", "rice", "sesame oil"],
         "steps": [
             "Slice chicken into thin strips. Marinate in soy sauce for 10 min.",
@@ -73,6 +93,8 @@ RECIPES = [
         "category": "Lunch",
         "time": "10 min",
         "difficulty": "Easy",
+        "servings": 2,
+        "calories_per_serving": 280,
         "ingredients": ["cucumber", "tomato", "red onion", "feta cheese", "olive oil", "lemon", "olives"],
         "steps": [
             "Chop cucumber, tomato, and red onion into bite-sized chunks.",
@@ -89,6 +111,8 @@ RECIPES = [
         "category": "Lunch",
         "time": "30 min",
         "difficulty": "Easy",
+        "servings": 6,
+        "calories_per_serving": 220,
         "ingredients": ["tomato", "garlic", "onion", "basil", "olive oil", "vegetable broth", "butter", "cream"],
         "steps": [
             "Dice onion and mince garlic. Sauté in olive oil until soft.",
@@ -106,6 +130,8 @@ RECIPES = [
         "category": "Breakfast",
         "time": "5 min",
         "difficulty": "Easy",
+        "servings": 1,
+        "calories_per_serving": 380,
         "ingredients": ["banana", "yogurt", "honey", "berries", "granola", "peanut butter"],
         "steps": [
             "Blend frozen banana, yogurt, and a drizzle of honey until thick and smooth.",
@@ -122,6 +148,8 @@ RECIPES = [
         "category": "Dinner",
         "time": "15 min",
         "difficulty": "Easy",
+        "servings": 2,
+        "calories_per_serving": 350,
         "ingredients": ["shrimp", "butter", "garlic", "lemon", "parsley", "olive oil", "red pepper flakes"],
         "steps": [
             "Peel and devein shrimp if needed. Pat dry.",
@@ -139,6 +167,8 @@ RECIPES = [
         "category": "Snack",
         "time": "10 min",
         "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 180,
         "ingredients": ["avocado", "lime", "red onion", "cilantro", "jalapeno", "tomato", "garlic", "salt"],
         "steps": [
             "Halve avocados, remove pits, and scoop flesh into a bowl.",
@@ -156,6 +186,8 @@ RECIPES = [
         "category": "Dinner",
         "time": "10 min",
         "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 420,
         "ingredients": ["rice", "eggs", "soy sauce", "garlic", "green onion", "sesame oil", "frozen peas", "carrot"],
         "steps": [
             "Best with day-old cold rice! If fresh, spread on a tray and chill first.",
@@ -174,6 +206,8 @@ RECIPES = [
         "category": "Lunch",
         "time": "5 min",
         "difficulty": "Easy",
+        "servings": 1,
+        "calories_per_serving": 450,
         "ingredients": ["bread", "mozzarella", "tomato", "basil", "olive oil", "balsamic vinegar", "salt", "black pepper"],
         "steps": [
             "Slice mozzarella and tomato into even rounds.",
@@ -190,6 +224,8 @@ RECIPES = [
         "category": "Dinner",
         "time": "45 min",
         "difficulty": "Medium",
+        "servings": 4,
+        "calories_per_serving": 550,
         "ingredients": ["flour", "yeast", "olive oil", "tomato", "mozzarella", "basil", "garlic", "salt"],
         "steps": [
             "Make dough: dissolve yeast in warm water, mix with flour, olive oil, salt. Knead 8 min.",
@@ -207,6 +243,8 @@ RECIPES = [
         "category": "Breakfast",
         "time": "10 min",
         "difficulty": "Easy",
+        "servings": 1,
+        "calories_per_serving": 380,
         "ingredients": ["bread", "avocado", "eggs", "lemon", "red pepper flakes", "salt", "olive oil"],
         "steps": [
             "Toast bread to your desired crunch level.",
@@ -224,6 +262,8 @@ RECIPES = [
         "category": "Lunch",
         "time": "15 min",
         "difficulty": "Easy",
+        "servings": 2,
+        "calories_per_serving": 520,
         "ingredients": ["chicken breast", "tortilla", "cheese", "bell pepper", "onion", "sour cream", "salsa", "garlic"],
         "steps": [
             "Season and cook chicken breast, then shred or slice thin.",
@@ -241,6 +281,8 @@ RECIPES = [
         "category": "Dessert",
         "time": "5 min",
         "difficulty": "Easy",
+        "servings": 1,
+        "calories_per_serving": 410,
         "ingredients": ["flour", "cocoa powder", "sugar", "egg", "milk", "butter", "vanilla", "chocolate chips"],
         "steps": [
             "In a large microwave-safe mug, mix flour, cocoa powder, and sugar.",
@@ -258,6 +300,8 @@ RECIPES = [
         "category": "Dinner",
         "time": "15 min",
         "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 440,
         "ingredients": ["spaghetti", "butter", "garlic", "soy sauce", "oyster sauce", "parmesan", "green onion"],
         "steps": [
             "Cook spaghetti according to package directions. Drain.",
@@ -275,6 +319,8 @@ RECIPES = [
         "category": "Breakfast",
         "time": "5 min",
         "difficulty": "Easy",
+        "servings": 1,
+        "calories_per_serving": 290,
         "ingredients": ["yogurt", "granola", "berries", "honey", "vanilla"],
         "steps": [
             "In a glass or bowl, layer a spoonful of yogurt.",
@@ -292,6 +338,8 @@ RECIPES = [
         "category": "Dinner",
         "time": "20 min",
         "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 520,
         "ingredients": ["ground beef", "tortilla", "cheese", "lettuce", "tomato", "onion", "sour cream", "cumin", "chili powder", "garlic"],
         "steps": [
             "Brown ground beef in a skillet. Drain excess fat.",
@@ -309,6 +357,8 @@ RECIPES = [
         "category": "Dinner",
         "time": "35 min",
         "difficulty": "Medium",
+        "servings": 4,
+        "calories_per_serving": 480,
         "ingredients": ["rice", "mushrooms", "onion", "garlic", "butter", "parmesan", "vegetable broth", "white wine", "olive oil"],
         "steps": [
             "Heat vegetable broth in a pot and keep it warm on low.",
@@ -328,6 +378,8 @@ RECIPES = [
         "category": "Snack",
         "time": "5 min",
         "difficulty": "Easy",
+        "servings": 1,
+        "calories_per_serving": 420,
         "ingredients": ["tortilla", "peanut butter", "banana", "honey", "granola", "cinnamon"],
         "steps": [
             "Spread peanut butter evenly over a tortilla.",
@@ -345,6 +397,8 @@ RECIPES = [
         "category": "Dinner",
         "time": "20 min",
         "difficulty": "Medium",
+        "servings": 2,
+        "calories_per_serving": 420,
         "ingredients": ["salmon", "lemon", "garlic", "butter", "dill", "olive oil", "salt", "black pepper"],
         "steps": [
             "Preheat oven to 400°F (200°C).",
@@ -358,6 +412,64 @@ RECIPES = [
         "emoji": "🐟",
     },
 ]
+
+
+# ---------------------------------------------------------------------------
+# Config file support (~/.pantrychef.json)
+# ---------------------------------------------------------------------------
+
+CONFIG_PATH = Path.home() / ".pantrychef.json"
+
+
+def load_config() -> dict:
+    """Load user config from ~/.pantrychef.json if it exists."""
+    if CONFIG_PATH.exists():
+        try:
+            with open(CONFIG_PATH) as f:
+                return json.load(f)
+        except (json.JSONDecodeError, OSError):
+            pass
+    return {}
+
+
+def save_config(config: dict):
+    """Save user config to ~/.pantrychef.json."""
+    with open(CONFIG_PATH, "w") as f:
+        json.dump(config, f, indent=2)
+
+
+def init_config_interactive():
+    """Walk the user through creating a config file."""
+    print(c("\n  🛠️  PantryChef Config Setup", BOLD, CYAN))
+    print(f"  Config will be saved to: {CONFIG_PATH}\n")
+
+    config = {}
+
+    # Default exclusions
+    excl = input(c("  🚫 Ingredients to always exclude (comma-separated, or Enter to skip): ", YELLOW)).strip()
+    if excl:
+        config["default_excludes"] = [e.strip().lower() for e in excl.split(",") if e.strip()]
+
+    # Favorite ingredients
+    fav = input(c("  ⭐ Favorite/pantry staples (comma-separated, or Enter to skip): ", GREEN)).strip()
+    if fav:
+        config["favorite_ingredients"] = [e.strip().lower() for e in fav.split(",") if e.strip()]
+
+    # Dietary preference
+    diet = input(c("  🥗 Dietary preference (vegetarian/vegan/none): ", CYAN)).strip().lower()
+    if diet in ("vegetarian", "vegan"):
+        config["dietary_preference"] = diet
+
+    # Default servings
+    serv = input(c("  👥 Default servings (number, or Enter for 4): ", WHITE)).strip()
+    if serv.isdigit() and int(serv) > 0:
+        config["default_servings"] = int(serv)
+    else:
+        config["default_servings"] = 4
+
+    save_config(config)
+    print(c(f"\n  ✅ Config saved to {CONFIG_PATH}\n", GREEN, BOLD))
+    return config
 
 
 # ---------------------------------------------------------------------------
@@ -424,6 +536,57 @@ def match_recipes(user_ingredients: list[str], exclude: list[str] | None = None)
     return results
 
 
+def get_recipe_of_the_day() -> dict:
+    """Deterministically pick a recipe of the day based on the date."""
+    today = date.today().isoformat()
+    # Use hash of the date to pick a recipe
+    h = int(hashlib.md5(today.encode()).hexdigest(), 16)
+    idx = h % len(RECIPES)
+    return RECIPES[idx]
+
+
+def generate_shopping_list(results: list[dict], top_n: int = 5) -> dict[str, int]:
+    """Generate a consolidated shopping list from missing ingredients across top N results."""
+    missing_counter: Counter = Counter()
+    for r in results[:top_n]:
+        for ing in r["missing"]:
+            missing_counter[ing] += 1
+    return dict(missing_counter.most_common())
+
+
+def scale_recipe(recipe: dict, target_servings: int) -> dict:
+    """Return a copy of the recipe scaled to the target number of servings."""
+    original = recipe.get("servings", 4)
+    if original <= 0:
+        original = 4
+    factor = target_servings / original
+
+    scaled = dict(recipe)
+    scaled["servings"] = target_servings
+    scaled["original_servings"] = original
+    scaled["scaled"] = True
+    scaled["scale_factor"] = factor
+
+    # Scale calories
+    if "calories_per_serving" in recipe:
+        scaled["total_calories"] = round(recipe["calories_per_serving"] * target_servings)
+
+    # Scale time (rough estimate: prep time scales sub-linearly)
+    time_str = recipe.get("time", "")
+    time_num = ""
+    for ch in time_str:
+        if ch.isdigit():
+            time_num += ch
+    if time_num:
+        original_min = int(time_num)
+        # Scale sub-linearly: base time + scaled portion
+        base_time = original_min * 0.3  # 30% is fixed prep
+        scaled_min = round(base_time + original_min * 0.7 * factor)
+        scaled["time"] = time_str.replace(time_num, str(scaled_min))
+
+    return scaled
+
+
 # ---------------------------------------------------------------------------
 # Terminal output helpers
 # ---------------------------------------------------------------------------
@@ -460,12 +623,17 @@ def print_banner():
     print(c(banner, CYAN, BOLD))
 
 
-def print_recipe_card(result: dict, index: int):
+def print_recipe_card(result: dict, index: int, servings: int | None = None):
     recipe = result["recipe"]
     matched = result["matched"]
     missing = result["missing"]
     ratio = result["match_ratio"]
     excluded = result["excluded"]
+
+    # Scale if needed
+    display_recipe = recipe
+    if servings and servings != recipe.get("servings", 4):
+        display_recipe = scale_recipe(recipe, servings)
 
     # Match percentage bar
     pct = int(ratio * 100)
@@ -481,32 +649,101 @@ def print_recipe_card(result: dict, index: int):
 
     excl_tag = c(" ⚠️ EXCLUDED BY FILTER", YELLOW, BOLD) if excluded else ""
 
-    print(f"\n  {recipe['emoji']}  {c(recipe['name'], BOLD, WHITE)}{excl_tag}")
+    # Calorie info
+    cal_info = ""
+    if "calories_per_serving" in display_recipe:
+        cal = display_recipe["calories_per_serving"]
+        if "total_calories" in display_recipe:
+            cal_info = f"   {c('🔥 Calories:', DIM)} ~{display_recipe['total_calories']} total ({cal}/serving)"
+        else:
+            cal_info = f"   {c('🔥 Calories:', DIM)} ~{cal}/serving"
+
+    # Servings info
+    serv_info = ""
+    if "scaled" in display_recipe:
+        serv_info = f"   {c('👥 Servings:', DIM)} {display_recipe['servings']} (scaled from {display_recipe['original_servings']})"
+    else:
+        serv_info = f"   {c('👥 Servings:', DIM)} {display_recipe.get('servings', '?')}"
+
+    print(f"\n  {display_recipe['emoji']}  {c(display_recipe['name'], BOLD, WHITE)}{excl_tag}")
     print(f"  {'─' * 50}")
-    print(f"  {c('Category:', DIM)} {recipe['category']}   {c('Time:', DIM)} {recipe['time']}   {c('Difficulty:', DIM)} {recipe['difficulty']}")
+    print(f"  {c('Category:', DIM)} {display_recipe['category']}   {c('Time:', DIM)} {display_recipe['time']}   {c('Difficulty:', DIM)} {display_recipe['difficulty']}")
     print(f"  {c('Match:', DIM)} [{c(bar, bar_color)}] {c(f'{pct}%', bar_color, BOLD)}  ({len(matched)}/{len(recipe['ingredients'])} ingredients)")
+    print(serv_info)
+    if cal_info:
+        print(cal_info)
 
     print(f"  {c('✅ Have:', GREEN)} {', '.join(matched)}")
     if missing:
         print(f"  {c('🛒 Need:', RED)} {', '.join(missing)}")
-    print(f"  {c('🏷️  Tags:', DIM)} {', '.join(recipe['tags'])}")
+    print(f"  {c('🏷️  Tags:', DIM)} {', '.join(display_recipe['tags'])}")
 
 
-def print_recipe_detail(recipe: dict):
+def print_recipe_detail(recipe: dict, servings: int | None = None):
+    display_recipe = recipe
+    if servings and servings != recipe.get("servings", 4):
+        display_recipe = scale_recipe(recipe, servings)
+
     print(f"\n  {c('━' * 52, CYAN)}")
-    print(f"  {c(recipe['emoji'] + '  ' + recipe['name'], BOLD, CYAN, BG_BLUE)}")
+    print(f"  {c(display_recipe['emoji'] + '  ' + display_recipe['name'], BOLD, CYAN, BG_BLUE)}")
     print(f"  {c('━' * 52, CYAN)}")
-    print(f"\n  {c('🕐 Time:', BOLD)} {recipe['time']}  |  {c('📊 Difficulty:', BOLD)} {recipe['difficulty']}  |  {c('📂 Category:', BOLD)} {recipe['category']}")
+
+    # Meta info line
+    meta_parts = [f"{c('🕐 Time:', BOLD)} {display_recipe['time']}"]
+    meta_parts.append(f"{c('📊 Difficulty:', BOLD)} {display_recipe['difficulty']}")
+    meta_parts.append(f"{c('📂 Category:', BOLD)} {display_recipe['category']}")
+    if "calories_per_serving" in display_recipe:
+        if "total_calories" in display_recipe:
+            meta_parts.append(f"{c('🔥 Cal:', BOLD)} ~{display_recipe['total_calories']} total")
+        else:
+            meta_parts.append(f"{c('🔥 Cal:', BOLD)} ~{display_recipe['calories_per_serving']}/serving")
+    print(f"\n  {'  |  '.join(meta_parts)}")
+
+    # Servings
+    if "scaled" in display_recipe:
+        print(f"  {c('👥 Servings:', BOLD)} {display_recipe['servings']} (scaled ×{display_recipe['scale_factor']:.1f} from {display_recipe['original_servings']})")
+    else:
+        print(f"  {c('👥 Servings:', BOLD)} {display_recipe.get('servings', '?')}")
+
     print(f"\n  {c('📋 INGREDIENTS:', BOLD, YELLOW)}")
-    for i, ing in enumerate(recipe["ingredients"], 1):
+    for i, ing in enumerate(display_recipe["ingredients"], 1):
         print(f"     {c(str(i) + '.', DIM)} {ing}")
 
-    print(f"\n  {c('👨‍🍳 STEPS:', BOLD, GREEN)}")
-    for i, step in enumerate(recipe["steps"], 1):
+    step_header = c('👨\u200d🍳 STEPS:', BOLD, GREEN)
+    print(f"\n  {step_header}")
+    for i, step in enumerate(display_recipe["steps"], 1):
         print(f"     {c(str(i) + '.', BOLD, WHITE)} {step}")
 
-    print(f"\n  {c('🏷️  Tags:', DIM)} {', '.join(recipe['tags'])}")
+    print(f"\n  {c('🏷️  Tags:', DIM)} {', '.join(display_recipe['tags'])}")
     print(f"  {c('━' * 52, CYAN)}\n")
+
+
+def print_shopping_list(shopping: dict[str, int], top_n: int = 5):
+    """Print a formatted shopping list."""
+    if not shopping:
+        print(c("\n  🎉 You have everything you need!\n", GREEN))
+        return
+
+    print(f"\n  {c('🛒 SHOPPING LIST', BOLD, YELLOW)}")
+    print(f"  {c('─' * 40, DIM)}")
+    print(f"  {c(f'(Missing ingredients from top {top_n} recipe matches)', DIM)}\n")
+
+    # Sort by frequency (most needed first)
+    for ing, count in shopping.items():
+        freq_bar = "●" * min(count, 5)
+        print(f"  {c('☐', YELLOW)} {ing}  {c(freq_bar, DIM)} ({count} recipe{'s' if count > 1 else ''})")
+
+    print(f"\n  {c(f'{len(shopping)} items needed', DIM)}")
+    print()
+
+
+def print_daily_recipe(recipe: dict, servings: int | None = None):
+    """Print the recipe of the day with special formatting."""
+    today = date.today().strftime("%A, %B %d, %Y")
+    print(f"\n  {c('📅 RECIPE OF THE DAY', BOLD, MAGENTA)}")
+    print(f"  {c(today, DIM)}")
+    print(f"  {c('─' * 52, DIM)}")
+    print_recipe_detail(recipe, servings=servings)
 
 
 # ---------------------------------------------------------------------------
@@ -516,8 +753,19 @@ def print_recipe_detail(recipe: dict):
 def run_interactive():
     print_banner()
 
+    config = load_config()
+
     available_categories = sorted(set(r["category"] for r in RECIPES))
     available_tags = sorted(set(tag for r in RECIPES for tag in r["tags"]))
+
+    # Show config info if present
+    if config:
+        if config.get("default_excludes"):
+            print(f"  {c('🚫 Default exclusions:', DIM)} {', '.join(config['default_excludes'])}")
+        if config.get("favorite_ingredients"):
+            print(f"  {c('⭐ Pantry staples:', DIM)} {', '.join(config['favorite_ingredients'][:8])}")
+        if config.get("dietary_preference"):
+            print(f"  {c('🥗 Diet:', DIM)} {config['dietary_preference'].capitalize()}")
 
     print(f"\n  {c('📂 Categories:', BOLD)} {', '.join(available_categories)}")
     print(f"  {c('🏷️  Tags:', BOLD)} {', '.join(available_tags[:15])}")
@@ -527,6 +775,7 @@ def run_interactive():
     print(f"\n  {c('─' * 52, DIM)}")
     print(f"  {c('💡 Tip:', BOLD)} Enter ingredients you have, separated by commas.")
     print(f"        You can also add --exclude <ingredient> to filter out allergens.")
+    print(f"        Type 'config' to set up your pantry profile.")
     print()
 
     while True:
@@ -543,6 +792,10 @@ def run_interactive():
             print(f"\n  {c('👋 Happy cooking! Bye!', CYAN)}\n")
             break
 
+        if raw.lower() == "config":
+            config = init_config_interactive()
+            continue
+
         # Parse --exclude
         parts = raw.split(" --exclude ")
         ingredients_str = parts[0]
@@ -552,6 +805,14 @@ def run_interactive():
         excludes = []
         for ex_str in exclude_strs:
             excludes.extend([e.strip().lower() for e in ex_str.split(",") if e.strip()])
+
+        # Add default exclusions from config
+        if config.get("default_excludes"):
+            excludes.extend(config["default_excludes"])
+
+        # Add favorite ingredients from config
+        if config.get("favorite_ingredients"):
+            ingredients.extend(config["favorite_ingredients"])
 
         if not ingredients:
             print(c("  ⚠️  Please enter at least one ingredient.\n", YELLOW))
@@ -586,16 +847,22 @@ def run_interactive():
                 r = result["recipe"]
                 print(f"    {r['emoji']} {r['name']} ({int(result['match_ratio']*100)}% match) — excluded ingredient in: {', '.join(result['matched'])}")
 
-        # Quick details prompt
+        # Shopping list prompt
         if display_results:
-            print(f"\n  {c('💡 Enter a recipe number for details (or Enter to skip):', DIM)}", end="")
+            print(f"\n  {c('💡 Options:', DIM)}")
+            print(f"     Enter a recipe number for full details")
+            print(f"     Type 'shopping' to generate a shopping list")
+            print(f"     Or press Enter to search again")
             try:
-                choice = input(c(" ", CYAN)).strip()
+                choice = input(c("  ➤ ", CYAN)).strip()
             except (EOFError, KeyboardInterrupt):
                 print(f"\n  {c('👋 Happy cooking! Bye!', CYAN)}\n")
                 break
 
-            if choice.isdigit() and 1 <= int(choice) <= len(display_results):
+            if choice.lower() == "shopping":
+                shopping = generate_shopping_list(display_results)
+                print_shopping_list(shopping)
+            elif choice.isdigit() and 1 <= int(choice) <= len(display_results):
                 print_recipe_detail(display_results[int(choice) - 1]["recipe"])
 
         print(f"  {c('─' * 52, DIM)}")
@@ -612,7 +879,15 @@ def run_cli(args: list[str]):
     excludes = []
     show_detail = None
     list_all = False
+    shopping_list = False
+    daily = False
+    servings = None
+    max_calories = None
+    min_calories = None
     i = 0
+
+    # Load config for defaults
+    config = load_config()
 
     while i < len(args):
         if args[i] == "--exclude" and i + 1 < len(args):
@@ -624,8 +899,41 @@ def run_cli(args: list[str]):
         elif args[i] == "--list":
             list_all = True
             i += 1
+        elif args[i] == "--shopping-list":
+            shopping_list = True
+            i += 1
+        elif args[i] == "--daily":
+            daily = True
+            i += 1
+        elif args[i] == "--serves" and i + 1 < len(args):
+            try:
+                servings = int(args[i + 1])
+                if servings < 1:
+                    servings = 1
+            except ValueError:
+                servings = None
+            i += 2
+        elif args[i] == "--max-calories" and i + 1 < len(args):
+            try:
+                max_calories = int(args[i + 1])
+            except ValueError:
+                pass
+            i += 2
+        elif args[i] == "--min-calories" and i + 1 < len(args):
+            try:
+                min_calories = int(args[i + 1])
+            except ValueError:
+                pass
+            i += 2
+        elif args[i] == "--config":
+            init_config_interactive()
+            return
+        elif args[i] == "--version" or args[i] == "-v":
+            print(f"PantryChef v{__version__} by {__author__}")
+            return
         elif args[i] == "--help" or args[i] == "-h":
             print(__doc__)
+            print(f"Version: {__version__}")
             print("\nUsage:")
             print("  python pantrychef.py                          # Interactive mode")
             print("  pantrychef chicken,rice,soy sauce            # Quick search")
@@ -633,6 +941,14 @@ def run_cli(args: list[str]):
             print("  pantrychef --detail 'Spaghetti Carbonara'     # Show full recipe")
             print("  pantrychef --list                             # List all recipes")
             print("  pantrychef --json chicken,eggs               # Output as JSON")
+            print("  pantrychef --shopping-list chicken,rice       # Generate shopping list")
+            print("  pantrychef --daily                            # Recipe of the day")
+            print("  pantrychef --daily --serves 6                 # Recipe of the day, scaled")
+            print("  pantrychef chicken,rice --serves 2            # Scale to 2 servings")
+            print("  pantrychef --max-calories 400 chicken         # Filter by max calories")
+            print("  pantrychef --min-calories 300 --max-calories 500  # Calorie range")
+            print("  pantrychef --config                           # Set up pantry profile")
+            print("  pantrychef --version                          # Show version")
             return
         elif args[i] == "--json":
             # Everything after --json are ingredients
@@ -641,7 +957,7 @@ def run_cli(args: list[str]):
             results = match_recipes(ingredients, exclude=excludes)
             output = []
             for r in results[:5]:
-                output.append({
+                entry = {
                     "name": r["recipe"]["name"],
                     "emoji": r["recipe"]["emoji"],
                     "match_pct": int(r["match_ratio"] * 100),
@@ -650,18 +966,42 @@ def run_cli(args: list[str]):
                     "time": r["recipe"]["time"],
                     "difficulty": r["recipe"]["difficulty"],
                     "category": r["recipe"]["category"],
-                })
+                    "servings": r["recipe"].get("servings", None),
+                    "calories_per_serving": r["recipe"].get("calories_per_serving", None),
+                    "tags": r["recipe"]["tags"],
+                }
+                if servings:
+                    scaled = scale_recipe(r["recipe"], servings)
+                    entry["scaled_servings"] = servings
+                    entry["total_calories"] = scaled.get("total_calories", None)
+                    entry["scaled_time"] = scaled.get("time", None)
+                output.append(entry)
             print(json.dumps(output, indent=2))
             return
         else:
             ingredients.extend(e.strip().lower() for e in args[i].split(",") if e.strip())
             i += 1
 
+    # Apply config defaults
+    if config.get("default_excludes") and not excludes:
+        excludes.extend(config["default_excludes"])
+    if config.get("favorite_ingredients") and not ingredients:
+        ingredients.extend(config["favorite_ingredients"])
+    if config.get("default_servings") and not servings:
+        servings = config["default_servings"]
+
+    # --daily: show recipe of the day
+    if daily:
+        recipe = get_recipe_of_the_day()
+        print_daily_recipe(recipe, servings=servings)
+        return
+
     if list_all:
         print_banner()
         print(f"\n  {c('📚 ALL RECIPES:', BOLD, CYAN)}\n")
         for r in RECIPES:
-            print(f"  {r['emoji']} {c(r['name'], BOLD)} — {r['time']} — {len(r['ingredients'])} ingredients")
+            cal_str = f" — ~{r['calories_per_serving']} cal/serving" if "calories_per_serving" in r else ""
+            print(f"  {r['emoji']} {c(r['name'], BOLD)} — {r['time']} — {len(r['ingredients'])} ingredients — serves {r.get('servings', '?')}{cal_str}")
             print(f"     {c(', '.join(r['tags']), DIM)}")
         print(f"\n  {c(f'Total: {len(RECIPES)} recipes', DIM)}")
         return
@@ -670,7 +1010,7 @@ def run_cli(args: list[str]):
         # Find recipe by name (fuzzy)
         for recipe in RECIPES:
             if similarity(show_detail, recipe["name"]) >= 0.5:
-                print_recipe_detail(recipe)
+                print_recipe_detail(recipe, servings=servings)
                 return
         print(c(f"  ❌ Recipe '{show_detail}' not found. Try --list to see all recipes.", RED))
         return
@@ -681,12 +1021,32 @@ def run_cli(args: list[str]):
         return
 
     results = match_recipes(ingredients, exclude=excludes)
+
+    # Calorie filtering
+    if max_calories is not None or min_calories is not None:
+        filtered = []
+        for r in results:
+            cal = r["recipe"].get("calories_per_serving", None)
+            if cal is not None:
+                if max_calories is not None and cal > max_calories:
+                    continue
+                if min_calories is not None and cal < min_calories:
+                    continue
+            filtered.append(r)
+        results = filtered
+
     good = [r for r in results if r["match_ratio"] >= 0.3 and not r["excluded"]]
 
     print_banner()
     print(f"\n  {c('🥕 Your ingredients:', BOLD)} {', '.join(ingredients)}")
     if excludes:
         print(f"  {c('🚫 Excluding:', YELLOW, BOLD)} {', '.join(excludes)}")
+    if servings:
+        print(f"  {c('👥 Scaling to:', BOLD)} {servings} servings")
+    if max_calories is not None:
+        print(f"  {c('🔥 Max calories:', BOLD)} {max_calories}/serving")
+    if min_calories is not None:
+        print(f"  {c('🔥 Min calories:', BOLD)} {min_calories}/serving")
 
     if not good:
         print(f"\n  {c('😅 No good matches found. Try more ingredients!', YELLOW)}")
@@ -695,13 +1055,17 @@ def run_cli(args: list[str]):
             print(f"\n  {c('Closest attempts:', DIM)}")
             for r in poor:
                 print(f"    {r['recipe']['emoji']} {r['recipe']['name']} — {int(r['match_ratio']*100)}% match")
-            print(f"    {c('Matched:', GREEN)} {', '.join(r['matched'])}")
-            print(f"    {c('Missing:', RED)} {', '.join(r['missing'])}")
+                print(f"    {c('Matched:', GREEN)} {', '.join(r['matched'])}")
+                print(f"    {c('Missing:', RED)} {', '.join(r['missing'])}")
         return
+
+    # Shopping list mode
+    if shopping_list:
+        print_shopping_list(generate_shopping_list(good))
 
     print(f"\n  {c('═══ 🎉 TOP RECIPE SUGGESTIONS ═══', BOLD, MAGENTA)}")
     for i, result in enumerate(good[:5], 1):
-        print_recipe_card(result, i)
+        print_recipe_card(result, i, servings=servings)
 
     print()
 
