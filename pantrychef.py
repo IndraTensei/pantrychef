@@ -20,7 +20,7 @@ from collections import Counter
 # Version
 # ---------------------------------------------------------------------------
 
-__version__ = "2.0.0"
+__version__ = "3.0.0"
 __author__ = "IndraTensei"
 
 # ---------------------------------------------------------------------------
@@ -410,6 +410,130 @@ RECIPES = [
         ],
         "tags": ["seafood", "healthy", "protein", "elegant", "omega-3"],
         "emoji": "🐟",
+    },
+    {
+        "name": "Thai Green Curry",
+        "category": "Dinner",
+        "time": "30 min",
+        "difficulty": "Medium",
+        "servings": 4,
+        "calories_per_serving": 520,
+        "protein_g": 28,
+        "carbs_g": 35,
+        "fat_g": 28,
+        "fiber_g": 4,
+        "ingredients": ["chicken breast", "coconut milk", "green curry paste", "bell pepper", "bamboo shoots", "thai basil", "fish sauce", "sugar", "jasmine rice"],
+        "steps": [
+            "Cook jasmine rice according to package directions.",
+            "Heat a splash of oil in a wok or deep pan over medium-high heat.",
+            "Add green curry paste and stir for 1 minute until fragrant.",
+            "Pour in coconut milk and bring to a gentle simmer.",
+            "Add sliced chicken breast and cook 5-6 minutes until done.",
+            "Add bell pepper and bamboo shoots, cook 3 more minutes.",
+            "Season with fish sauce and a pinch of sugar.",
+            "Finish with Thai basil leaves. Serve over jasmine rice.",
+        ],
+        "tags": ["thai", "curry", "spicy", "comfort food", "protein"],
+        "emoji": "🍛",
+    },
+    {
+        "name": "Mediterranean Chickpea Bowl",
+        "category": "Lunch",
+        "time": "15 min",
+        "difficulty": "Easy",
+        "servings": 2,
+        "calories_per_serving": 450,
+        "protein_g": 18,
+        "carbs_g": 55,
+        "fat_g": 18,
+        "fiber_g": 12,
+        "ingredients": ["chickpeas", "cucumber", "tomato", "red onion", "feta cheese", "olive oil", "lemon", "parsley", "pita bread"],
+        "steps": [
+            "Drain and rinse chickpeas. Pat dry with a paper towel.",
+            "Dice cucumber, tomato, and red onion into small cubes.",
+            "Combine chickpeas and veggies in a bowl.",
+            "Whisk olive oil, lemon juice, salt, and pepper for the dressing.",
+            "Pour dressing over the bowl and toss gently.",
+            "Crumble feta cheese on top and garnish with fresh parsley.",
+            "Serve with warm pita bread on the side.",
+        ],
+        "tags": ["mediterranean", "vegetarian", "healthy", "bowl", "no-cook", "high-fiber"],
+        "emoji": "🥙",
+    },
+    {
+        "name": "Banana Oat Muffins",
+        "category": "Breakfast",
+        "time": "25 min",
+        "difficulty": "Easy",
+        "servings": 12,
+        "calories_per_serving": 180,
+        "protein_g": 4,
+        "carbs_g": 28,
+        "fat_g": 6,
+        "fiber_g": 3,
+        "ingredients": ["banana", "oats", "eggs", "honey", "butter", "baking powder", "cinnamon", "vanilla", "walnuts"],
+        "steps": [
+            "Preheat oven to 350°F (175°C). Line a muffin tin with paper cups.",
+            "Mash ripe bananas in a large bowl until smooth.",
+            "Mix in eggs, melted butter, honey, and vanilla.",
+            "Add oats, baking powder, cinnamon, and a pinch of salt. Stir until combined.",
+            "Fold in chopped walnuts.",
+            "Divide batter evenly among 12 muffin cups.",
+            "Bake 18-22 minutes until a toothpick comes out clean.",
+            "Cool 5 minutes before eating. Store extras in an airtight container for up to 5 days.",
+        ],
+        "tags": ["breakfast", "baking", "meal-prep", "kid-friendly", "vegetarian"],
+        "emoji": "🧁",
+    },
+    {
+        "name": "Black Bean Tacos",
+        "category": "Dinner",
+        "time": "15 min",
+        "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 380,
+        "protein_g": 16,
+        "carbs_g": 48,
+        "fat_g": 12,
+        "fiber_g": 14,
+        "ingredients": ["black beans", "tortilla", "avocado", "lime", "cilantro", "red onion", "cumin", "chili powder", "garlic", "salsa"],
+        "steps": [
+            "Heat black beans in a saucepan with cumin, chili powder, and minced garlic.",
+            "Mash half the beans lightly for a creamy texture. Keep the rest whole.",
+            "Dice red onion and chop cilantro. Slice avocado.",
+            "Warm tortillas in a dry pan.",
+            "Fill tortillas with seasoned black beans.",
+            "Top with diced onion, cilantro, avocado, and a squeeze of lime.",
+            "Add salsa to taste. Fold and enjoy!",
+        ],
+        "tags": ["mexican", "vegetarian", "high-fiber", "quick", "protein", "healthy"],
+        "emoji": "🌮",
+    },
+    {
+        "name": "Minestrone Soup",
+        "category": "Lunch",
+        "time": "40 min",
+        "difficulty": "Easy",
+        "servings": 8,
+        "calories_per_serving": 250,
+        "protein_g": 12,
+        "carbs_g": 38,
+        "fat_g": 5,
+        "fiber_g": 9,
+        "ingredients": ["onion", "carrot", "celery", "garlic", "tomato", "kidney beans", "pasta", "vegetable broth", "spinach", "olive oil", "parmesan"],
+        "steps": [
+            "Dice onion, carrot, and celery (the classic mirepoix). Mince garlic.",
+            "Heat olive oil in a large pot. Saute mirepoix 5 minutes until soft.",
+            "Add garlic, cook 1 minute more.",
+            "Add crushed tomatoes, vegetable broth, and a bay leaf. Bring to a boil.",
+            "Reduce heat and simmer 15 minutes.",
+            "Add drained kidney beans and small pasta (ditalini works great).",
+            "Cook until pasta is al dente, about 10 minutes.",
+            "Stir in fresh spinach until wilted. Season with salt and pepper.",
+            "Serve with grated parmesan and a drizzle of olive oil.",
+        ],
+        "tags": ["italian", "soup", "vegetarian", "meal-prep", "high-fiber", "healthy", "comfort food"],
+        "emoji": "🍲",
     },
 ]
 
@@ -884,6 +1008,9 @@ def run_cli(args: list[str]):
     servings = None
     max_calories = None
     min_calories = None
+    category_filter = None
+    meal_plan = False
+    nutrition = False
     i = 0
 
     # Load config for defaults
@@ -925,6 +1052,15 @@ def run_cli(args: list[str]):
             except ValueError:
                 pass
             i += 2
+        elif args[i] == "--category" and i + 1 < len(args):
+            category_filter = args[i + 1].strip().title()
+            i += 2
+        elif args[i] == "--meal-plan":
+            meal_plan = True
+            i += 1
+        elif args[i] == "--nutrition":
+            nutrition = True
+            i += 1
         elif args[i] == "--config":
             init_config_interactive()
             return
@@ -947,6 +1083,9 @@ def run_cli(args: list[str]):
             print("  pantrychef chicken,rice --serves 2            # Scale to 2 servings")
             print("  pantrychef --max-calories 400 chicken         # Filter by max calories")
             print("  pantrychef --min-calories 300 --max-calories 500  # Calorie range")
+            print("  pantrychef --category Dinner chicken              # Filter by category")
+            print("  pantrychef --meal-plan                             # Generate weekly meal plan")
+            print("  pantrychef --nutrition chicken,rice                # Show nutrition breakdown")
             print("  pantrychef --config                           # Set up pantry profile")
             print("  pantrychef --version                          # Show version")
             return
@@ -1035,6 +1174,10 @@ def run_cli(args: list[str]):
             filtered.append(r)
         results = filtered
 
+    # Category filtering
+    if category_filter:
+        results = [r for r in results if r["recipe"]["category"] == category_filter]
+
     good = [r for r in results if r["match_ratio"] >= 0.3 and not r["excluded"]]
 
     print_banner()
@@ -1044,9 +1187,21 @@ def run_cli(args: list[str]):
     if servings:
         print(f"  {c('👥 Scaling to:', BOLD)} {servings} servings")
     if max_calories is not None:
-        print(f"  {c('🔥 Max calories:', BOLD)} {max_calories}/serving")
+        print(f"  {c('Max calories:', BOLD)} {max_calories}/serving")
     if min_calories is not None:
-        print(f"  {c('🔥 Min calories:', BOLD)} {min_calories}/serving")
+        print(f"  {c('Min calories:', BOLD)} {min_calories}/serving")
+    if category_filter:
+        print(f"  {c('Category:', BOLD)} {category_filter}")
+
+    # Meal plan mode
+    if meal_plan:
+        run_meal_plan(good, ingredients, servings)
+        return
+
+    # Nutrition summary mode
+    if nutrition:
+        run_nutrition_summary(good)
+        return
 
     if not good:
         print(f"\n  {c('😅 No good matches found. Try more ingredients!', YELLOW)}")
@@ -1068,6 +1223,149 @@ def run_cli(args: list[str]):
         print_recipe_card(result, i, servings=servings)
 
     print()
+
+
+def run_meal_plan(good_results: list[dict], available_ingredients: list[str], servings: int | None = None):
+    """Generate a weekly meal plan using the best-matched recipes."""
+    from datetime import date, timedelta
+
+    today = date.today()
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+    print_banner()
+    print(f"\n  {c('📆 WEEKLY MEAL PLAN', BOLD, MAGENTA)}")
+    print(f"  {c('Starting from:', DIM)} {today.strftime('%A, %B %d, %Y')}")
+    print(f"  {c('─' * 52, DIM)}\n")
+
+    if len(good_results) < 3:
+        print(f"  {c('Need at least 3 good recipe matches for a meal plan.', YELLOW)}")
+        print(f"  Try adding more ingredients to your pantry.\n")
+        return
+
+    # Pick up to 7 unique recipes, prioritizing variety (different categories)
+    meal_plan = []
+    used_categories = set()
+    recipe_indices_used = set()
+
+    # First pass: one per category for variety
+    for r in good_results:
+        if len(meal_plan) >= 7:
+            break
+        cat = r["recipe"]["category"]
+        if cat not in used_categories:
+            meal_plan.append(r)
+            used_categories.add(cat)
+            recipe_indices_used.add(id(r["recipe"]))
+
+    # Second pass: fill remaining slots
+    if len(meal_plan) < 7:
+        for r in good_results:
+            if len(meal_plan) >= 7:
+                break
+            if id(r["recipe"]) not in recipe_indices_used:
+                meal_plan.append(r)
+                used_categories.add(r["recipe"]["category"])
+                recipe_indices_used.add(id(r["recipe"]))
+
+    # Calculate total shopping list across all meals
+    all_missing = Counter()
+    for entry in meal_plan:
+        for ing in entry["missing"]:
+            all_missing[ing] += 1
+
+    # Print the plan
+    for i, entry in enumerate(meal_plan):
+        day_name = days[i]
+        recipe = entry["recipe"]
+        day_date = today + timedelta(days=i)
+
+        display_recipe = recipe
+        if servings and servings != recipe.get("servings", 4):
+            display_recipe = scale_recipe(recipe, servings)
+
+        cal_str = ""
+        if "calories_per_serving" in display_recipe:
+            if "total_calories" in display_recipe:
+                cal_str = f"  {c('Cal:', DIM)} ~{display_recipe['total_calories']} total"
+            else:
+                cal_str = f"  {c('Cal:', DIM)} ~{display_recipe['calories_per_serving']}/serving"
+
+        print(f"  {c(day_name, BOLD, CYAN)} {c(day_date.strftime('%b %d'), DIM)}")
+        print(f"  {recipe['emoji']} {c(recipe['name'], BOLD)} — {recipe['category']} — {recipe['time']}{cal_str}")
+
+        if entry["missing"]:
+            print(f"     {c('Need:', YELLOW)} {', '.join(entry['missing'][:4])}")
+            if len(entry["missing"]) > 4:
+                print(f"     {c(', '.join(entry['missing'][4:]), YELLOW)}")
+        print()
+
+    # Consolidated shopping list for the week
+    if all_missing:
+        print(f"  {c('🛒 CONSOLIDATED WEEKLY SHOPPING LIST', BOLD, YELLOW)}")
+        print(f"  {c('─' * 40, DIM)}\n")
+        for ing, count in all_missing.most_common():
+            freq_bar = "●" * min(count, 7)
+            print(f"  {c('☐', YELLOW)} {ing}  {c(freq_bar, DIM)} ({count} meal{'s' if count > 1 else ''})")
+        print(f"\n  {c(f'{len(all_missing)} unique items needed', DIM)}")
+    else:
+        print(f"  {c('You have everything for the whole week!', GREEN, BOLD)}")
+
+    total_cal = sum(
+        r["recipe"].get("calories_per_serving", 0)
+        for r in meal_plan
+        if "calories_per_serving" in r["recipe"]
+    )
+    if total_cal > 0:
+        print(f"\n  {c('Weekly calorie estimate:', DIM)} ~{total_cal} total (~{total_cal // 7}/day avg)")
+    print()
+
+
+def run_nutrition_summary(results: list[dict]):
+    """Display a nutrition breakdown for the top recipe matches."""
+    print_banner()
+    print(f"\n  {c('🥗 NUTRITION SUMMARY', BOLD, GREEN)}")
+    print(f"  {c('─' * 52, DIM)}\n")
+
+    if not results:
+        print(f"  {c('No recipes to analyze. Try different ingredients.', YELLOW)}\n")
+        return
+
+    recipes_with_nutrition = [r for r in results if "protein_g" in r["recipe"]]
+
+    if not recipes_with_nutrition:
+        print(f"  {c('No detailed nutrition data available for these recipes.', YELLOW)}")
+        print(f"  Nutrition data is available for select recipes in the database.\n")
+        return
+
+    # Header
+    print(f"  {'Recipe':<30} {'Cal':>6} {'Protein':>8} {'Carbs':>7} {'Fat':>6} {'Fiber':>6}")
+    print(f"  {'─' * 30} {'─' * 6} {'─' * 8} {'─' * 7} {'─' * 6} {'─' * 6}")
+
+    for r in recipes_with_nutrition[:8]:
+        recipe = r["recipe"]
+        name = recipe["name"][:28]
+        cal = recipe.get("calories_per_serving", 0)
+        protein = recipe.get("protein_g", 0)
+        carbs = recipe.get("carbs_g", 0)
+        fat = recipe.get("fat_g", 0)
+        fiber = recipe.get("fiber_g", 0)
+
+        print(f"  {recipe['emoji']} {name:<28} {cal:>5}  {protein:>6}g {carbs:>5}g {fat:>4}g {fiber:>4}g")
+
+    # Averages
+    if len(recipes_with_nutrition) > 1:
+        n = len(recipes_with_nutrition[:8])
+        avg_cal = sum(r["recipe"].get("calories_per_serving", 0) for r in recipes_with_nutrition[:8]) // n
+        avg_protein = sum(r["recipe"].get("protein_g", 0) for r in recipes_with_nutrition[:8]) // n
+        avg_carbs = sum(r["recipe"].get("carbs_g", 0) for r in recipes_with_nutrition[:8]) // n
+        avg_fat = sum(r["recipe"].get("fat_g", 0) for r in recipes_with_nutrition[:8]) // n
+        avg_fiber = sum(r["recipe"].get("fiber_g", 0) for r in recipes_with_nutrition[:8]) // n
+
+        print(f"  {'─' * 30} {'─' * 6} {'─' * 8} {'─' * 7} {'─' * 6} {'─' * 6}")
+        print(f"  {c('Average:', BOLD):<29} {c(str(avg_cal), BOLD):>5}  {c(str(avg_protein) + 'g', BOLD):>6} {c(str(avg_carbs) + 'g', BOLD):>5} {c(str(avg_fat) + 'g', BOLD):>4} {c(str(avg_fiber) + 'g', BOLD):>4}")
+
+    print()
+    print(f"  {c('Note:', DIM)} Macro values are estimates per serving. Individual recipes may vary.\n")
 
 
 # ---------------------------------------------------------------------------

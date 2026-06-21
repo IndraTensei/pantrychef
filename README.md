@@ -8,7 +8,7 @@ A beautifully themed CLI recipe suggestion engine that matches recipes to the in
 
 ## ✨ Features
 
-- **🍽️ 20 built-in recipes** spanning breakfast, lunch, dinner, snacks, and dessert
+- **25 built-in recipes** spanning breakfast, lunch, dinner, snacks, and dessert
 - **🔍 Smart fuzzy ingredient matching** — handles typos, partial names, and synonyms
 - **🚫 Allergen filters** — exclude ingredients you don't want or can't eat
 - **📊 Match scoring** — see exactly which recipes best fit your pantry
@@ -22,7 +22,10 @@ A beautifully themed CLI recipe suggestion engine that matches recipes to the in
 - **🔥 Calorie Estimates** — per-serving calorie info and `--max-calories`/`--min-calories` filters
 - **📅 Recipe of the Day** — deterministic daily pick with `--daily`
 - **⚡ Config Profiles** — save your staples & exclusions in `~/.pantrychef.json`
-- **🏷️ v2.0.0** — latest version
+- **📆 Weekly Meal Planner** — `--meal-plan` generates a 7-day plan with variety and a consolidated shopping list
+- **🥗 Nutrition Summary** — `--nutrition` shows protein, carbs, fat, and fiber breakdowns in a table
+- **📂 Category Filter** — `--category Breakfast|Lunch|Dinner|Snack|Dessert` narrows results by meal type
+- **🏷️ v3.0.0** — latest version
 
 ---
 
@@ -106,6 +109,18 @@ $ pantrychef --daily
 
 # Recipe of the day, scaled
 $ pantrychef --daily --serves 6
+
+# Filter by category
+$ pantrychef --category Dinner chicken,rice
+
+# Nutrition breakdown
+$ pantrychef --nutrition chicken,rice,garlic
+
+# Weekly meal plan
+$ pantrychef --meal-plan chicken,rice,garlic,onion,tomato,bread,cheese
+
+# Weekly meal plan, scaled
+$ pantrychef --meal-plan --serves 6 chicken,rice,garlic
 ```
 
 ### Shopping List Mode
@@ -205,11 +220,11 @@ In interactive mode, type `config` at any time to reconfigure.
 
 | Category  | Count | Examples |
 |-----------|-------|---------|
-| 🍳 Breakfast | 4 | Pancakes, Avocado Toast, Smoothie Bowl, Berry Parfait |
-| 🥪 Lunch | 4 | Greek Salad, Tomato Soup, Caprese Sandwich, Quesadilla |
-| 🍝 Dinner | 8 | Carbonara, Stir-Fry, Shrimp, Pizza, Tacos, Risotto, Salmon, Noodles |
-| 🍫 Dessert | 1 | Chocolate Mug Cake |
-| 🥑 Snack | 3 | Guacamole, PB Banana Wrap, Quesadilla |
+| Breakfast | 6 | Pancakes, Avocado Toast, Smoothie Bowl, Berry Parfait, Banana Oat Muffins, ... |
+| Lunch | 6 | Greek Salad, Tomato Soup, Caprese Sandwich, Quesadilla, Chickpea Bowl, Minestrone |
+| Dinner | 9 | Carbonara, Stir-Fry, Shrimp, Pizza, Tacos, Risotto, Salmon, Noodles, Curry, ... |
+| Dessert | 1 | Chocolate Mug Cake |
+| Snack | 3 | Guacamole, PB Banana Wrap, Quesadilla |
 
 ---
 
@@ -273,6 +288,14 @@ MIT License — use it, modify it, share it. Just be awesome.
 ---
 
 ## 📋 Changelog
+
+### v3.0.0
+- **5 new recipes** -- Thai Green Curry, Mediterranean Chickpea Bowl, Banana Oat Muffins, Black Bean Tacos, Minestrone Soup (25 total)
+- **Weekly Meal Planner** -- `--meal-plan` generates a 7-day meal plan with category variety and a consolidated shopping list
+- **Nutrition Summary** -- `--nutrition` displays protein, carbs, fat, and fiber in a comparison table with averages
+- **Category Filter** -- `--category Breakfast|Lunch|Dinner|Snack|Dessert` filters results by meal type
+- **Nutritional data** -- new recipes include protein_g, carbs_g, fat_g, and fiber_g per serving
+- Bumped version to 3.0.0
 
 ### v2.0.0
 - ✨ **Shopping List Generator** — `--shopping-list` flag consolidates missing ingredients
