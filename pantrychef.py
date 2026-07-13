@@ -20,7 +20,7 @@ from collections import Counter
 # Version
 # ---------------------------------------------------------------------------
 
-__version__ = "3.0.0"
+__version__ = "3.2.0"
 __author__ = "IndraTensei"
 
 # ---------------------------------------------------------------------------
@@ -535,6 +535,186 @@ RECIPES = [
         "tags": ["italian", "soup", "vegetarian", "meal-prep", "high-fiber", "healthy", "comfort food"],
         "emoji": "🍲",
     },
+    {
+        "name": "Sheet-Pan Garlic Salmon",
+        "category": "Dinner",
+        "time": "25 min",
+        "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 420,
+        "protein_g": 34,
+        "carbs_g": 12,
+        "fat_g": 25,
+        "fiber_g": 3,
+        "ingredients": ["salmon fillet", "garlic", "lemon", "olive oil", "asparagus", "potato", "dill", "salt", "pepper"],
+        "steps": [
+            "Heat oven to 400F (200C). Line a sheet pan with parchment.",
+            "Toss cubed potato and asparagus with olive oil, salt, and pepper; spread on the pan.",
+            "Roast 10 minutes, then push veg to the sides and place salmon in the center.",
+            "Top salmon with minced garlic, lemon slices, and dill.",
+            "Roast another 12-14 minutes until salmon flakes easily and potatoes are tender.",
+            "Finish with a squeeze of fresh lemon. Serve straight from the pan.",
+        ],
+        "tags": ["seafood", "healthy", "omega-3", "quick", "protein", "weekend"],
+        "emoji": "🐟",
+    },
+    {
+        "name": "Overnight Oats",
+        "category": "Breakfast",
+        "time": "5 min",
+        "difficulty": "Easy",
+        "servings": 2,
+        "calories_per_serving": 310,
+        "protein_g": 14,
+        "carbs_g": 48,
+        "fat_g": 8,
+        "fiber_g": 7,
+        "ingredients": ["oats", "milk", "yogurt", "honey", "chia seeds", "berries", "vanilla"],
+        "steps": [
+            "In a jar, combine oats, milk, yogurt, chia seeds, honey, and vanilla.",
+            "Stir well, then seal and refrigerate overnight (at least 4 hours).",
+            "In the morning, stir and loosen with a splash more milk if needed.",
+            "Top with fresh berries and a drizzle of honey. Eat cold.",
+        ],
+        "tags": ["breakfast", "healthy", "no-cook", "vegetarian", "meal-prep", "quick"],
+        "emoji": "🥣",
+    },
+    {
+        "name": "Crispy Roasted Chickpeas",
+        "category": "Snack",
+        "time": "30 min",
+        "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 160,
+        "protein_g": 8,
+        "carbs_g": 24,
+        "fat_g": 4,
+        "fiber_g": 7,
+        "ingredients": ["chickpea", "olive oil", "paprika", "garlic powder", "salt", "cumin"],
+        "steps": [
+            "Heat oven to 400F (200C). Drain and pat chickpeas very dry.",
+            "Toss with olive oil, paprika, garlic powder, cumin, and salt.",
+            "Spread on a baking sheet in a single layer.",
+            "Roast 25-30 minutes, shaking the pan every 10 minutes, until crisp.",
+            "Cool slightly; they crisp up more as they sit. Store airtight.",
+        ],
+        "tags": ["snack", "vegetarian", "healthy", "high-fiber", "vegan", "quick"],
+        "emoji": "🫘",
+    },
+    {
+        "name": "Korean Beef Bowl",
+        "category": "Dinner",
+        "time": "20 min",
+        "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 450,
+        "protein_g": 30,
+        "carbs_g": 45,
+        "fat_g": 14,
+        "fiber_g": 2,
+        "ingredients": ["ground beef", "soy sauce", "garlic", "ginger", "brown sugar", "sesame oil", "green onion", "rice", "sesame seeds"],
+        "steps": [
+            "Cook rice according to package directions.",
+            "Heat sesame oil in a skillet over high heat. Add ground beef and break it up with a spoon.",
+            "When the beef is mostly browned, add minced garlic and ginger; cook 1 minute until fragrant.",
+            "Stir in soy sauce and brown sugar; simmer 2 minutes until the sauce is glossy.",
+            "Serve the beef over rice, topped with sliced green onion and a sprinkle of sesame seeds.",
+        ],
+        "tags": ["korean", "asian", "quick", "protein", "weeknight"],
+        "emoji": "🍚",
+    },
+    {
+        "name": "Chickpea Coconut Curry",
+        "category": "Dinner",
+        "time": "30 min",
+        "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 420,
+        "protein_g": 14,
+        "carbs_g": 48,
+        "fat_g": 18,
+        "fiber_g": 10,
+        "ingredients": ["chickpeas", "coconut milk", "onion", "garlic", "ginger", "curry powder", "tomato", "spinach", "rice"],
+        "steps": [
+            "Cook rice according to package directions.",
+            "Sauté diced onion, garlic, and ginger in a little oil until soft.",
+            "Add curry powder and stir 1 minute until aromatic.",
+            "Pour in coconut milk and chopped tomato; bring to a gentle simmer.",
+            "Add drained chickpeas and simmer 10 minutes to thicken.",
+            "Stir in spinach until wilted. Season with salt. Serve over rice.",
+        ],
+        "tags": ["indian", "curry", "vegetarian", "vegan", "healthy", "high-fiber", "comfort food"],
+        "emoji": "🍛",
+    },
+    {
+        "name": "Shakshuka",
+        "category": "Breakfast",
+        "time": "25 min",
+        "difficulty": "Easy",
+        "servings": 4,
+        "calories_per_serving": 280,
+        "protein_g": 14,
+        "carbs_g": 18,
+        "fat_g": 16,
+        "fiber_g": 4,
+        "ingredients": ["eggs", "tomato", "onion", "garlic", "bell pepper", "cumin", "paprika", "olive oil", "parsley"],
+        "steps": [
+            "Heat olive oil in a skillet; soften diced onion, bell pepper, and garlic.",
+            "Add cumin and paprika; stir 30 seconds.",
+            "Add chopped tomato and a splash of water; simmer 10 minutes into a thick sauce.",
+            "Make wells in the sauce and crack in the eggs.",
+            "Cover and cook until the whites set but yolks stay soft, about 6-8 minutes.",
+            "Top with parsley and serve with bread for dipping.",
+        ],
+        "tags": ["breakfast", "brunch", "vegetarian", "middle-eastern", "healthy", "protein"],
+        "emoji": "🍳",
+    },
+    {
+        "name": "Pad Thai",
+        "category": "Dinner",
+        "time": "30 min",
+        "difficulty": "Medium",
+        "servings": 4,
+        "calories_per_serving": 520,
+        "protein_g": 22,
+        "carbs_g": 65,
+        "fat_g": 18,
+        "fiber_g": 4,
+        "ingredients": ["rice noodles", "shrimp", "eggs", "peanuts", "bean sprouts", "lime", "fish sauce", "tamarind", "sugar", "garlic", "green onion"],
+        "steps": [
+            "Soak rice noodles in warm water until pliable; drain.",
+            "Whisk fish sauce, tamarind, and sugar into a sauce.",
+            "Scramble eggs in a hot oiled wok; push to the side.",
+            "Add shrimp and minced garlic; cook until pink.",
+            "Add noodles and sauce; toss until coated and hot.",
+            "Stir in bean sprouts and green onion. Serve with crushed peanuts and lime wedges.",
+        ],
+        "tags": ["thai", "asian", "noodles", "protein", "tangy"],
+        "emoji": "🍜",
+    },
+    {
+        "name": "Lentil Vegetable Soup",
+        "category": "Lunch",
+        "time": "35 min",
+        "difficulty": "Easy",
+        "servings": 6,
+        "calories_per_serving": 230,
+        "protein_g": 14,
+        "carbs_g": 38,
+        "fat_g": 3,
+        "fiber_g": 12,
+        "ingredients": ["lentils", "carrot", "celery", "onion", "garlic", "tomato", "vegetable broth", "spinach", "cumin", "lemon"],
+        "steps": [
+            "Dice carrot, celery, and onion; mince garlic.",
+            "Sauté the vegetables in a pot until softened, about 5 minutes.",
+            "Add cumin and cook 30 seconds.",
+            "Stir in lentils, chopped tomato, and vegetable broth.",
+            "Simmer 20-25 minutes until lentils are tender.",
+            "Add spinach until wilted, finish with a squeeze of lemon. Season with salt and pepper.",
+        ],
+        "tags": ["soup", "vegetarian", "vegan", "healthy", "high-fiber", "meal-prep", "comfort food"],
+        "emoji": "🍲",
+    },
 ]
 
 
@@ -594,6 +774,125 @@ def init_config_interactive():
     save_config(config)
     print(c(f"\n  ✅ Config saved to {CONFIG_PATH}\n", GREEN, BOLD))
     return config
+
+
+# ---------------------------------------------------------------------------
+# Personal cookbook (saved favorites)
+# ---------------------------------------------------------------------------
+
+FAVORITES_KEY = "favorites"
+
+
+def load_favorites() -> list[str]:
+    """Return the list of saved favorite recipe names from user config."""
+    config = load_config()
+    favs = config.get(FAVORITES_KEY, [])
+    if isinstance(favs, list):
+        return [str(f) for f in favs]
+    return []
+
+
+def save_favorites(names: list[str]):
+    """Persist the favorite recipe names to the user config file."""
+    config = load_config()
+    config[FAVORITES_KEY] = names
+    save_config(config)
+
+
+def find_recipe_by_name(name: str) -> dict | None:
+    """Return the best recipe dict matching name (fuzzy) or None.
+
+    Picks the highest-similarity match rather than the first that clears a
+    threshold, so a query like 'Korean Beef Bowl' resolves to the Korean
+    recipe instead of an earlier recipe that merely shares a word.
+    """
+    lowered = name.lower().strip()
+    best = None
+    best_score = 0.0
+    for recipe in RECIPES:
+        if recipe["name"].lower() == lowered:
+            return recipe
+        score = similarity(name, recipe["name"])
+        if score > best_score:
+            best_score = score
+            best = recipe
+    # Require a meaningful match; short queries need a higher bar to avoid
+    # accidental single-word collisions.
+    min_score = 0.7 if len(lowered.split()) <= 1 else 0.6
+    if best is not None and best_score >= min_score:
+        return best
+    return None
+
+
+def add_favorite(name: str) -> str:
+    """Add a recipe to favorites. Returns a status message."""
+    recipe = find_recipe_by_name(name)
+    if not recipe:
+        return f"Recipe '{name}' not found. Try --list to see all recipes."
+    favs = load_favorites()
+    if recipe["name"] in favs:
+        return f"'{recipe['name']}' is already in your cookbook."
+    favs.append(recipe["name"])
+    save_favorites(favs)
+    return f"Saved '{recipe['name']}' to your cookbook."
+
+
+def remove_favorite(name: str) -> str:
+    """Remove a recipe from favorites. Returns a status message."""
+    favs = load_favorites()
+    target = None
+    for f in favs:
+        if similarity(name, f) >= 0.5:
+            target = f
+            break
+    if target is None:
+        return f"'{name}' is not in your cookbook."
+    favs.remove(target)
+    save_favorites(favs)
+    return f"Removed '{target}' from your cookbook."
+
+
+def print_favorites():
+    """Print all saved favorite recipes as compact summary lines."""
+    favs = load_favorites()
+    if not favs:
+        print(c("\n  Your cookbook is empty. Save recipes with 'save <name>'.\n", YELLOW))
+        return
+    print(f"\n  {c('═══ YOUR COOKBOOK (favorites) ═══', BOLD, MAGENTA)}")
+    for name in favs:
+        recipe = find_recipe_by_name(name)
+        if recipe:
+            print(f"  {recipe['emoji']} {c(recipe['name'], BOLD)} — {recipe['category']} — {recipe['time']}")
+    print(f"  {c('─' * 52, DIM)}\n")
+
+
+# ---------------------------------------------------------------------------
+# Free-text search
+# ---------------------------------------------------------------------------
+
+def search_recipes(query: str) -> list[dict]:
+    """Free-text search across recipe names, tags, and ingredients."""
+    q = query.lower().strip()
+    if not q:
+        return []
+    scored = []
+    for recipe in RECIPES:
+        name = recipe["name"].lower()
+        tags = " ".join(recipe["tags"]).lower()
+        ings = " ".join(recipe["ingredients"]).lower()
+        score = 0
+        if q in name:
+            score += 3
+        if q in tags:
+            score += 2
+        if q in ings:
+            score += 1
+        if similarity(q, name) >= 0.6:
+            score += 2
+        if score > 0:
+            scored.append((score, recipe))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [r for _, r in scored]
 
 
 # ---------------------------------------------------------------------------
@@ -711,6 +1010,79 @@ def scale_recipe(recipe: dict, target_servings: int) -> dict:
     return scaled
 
 
+# Common ingredient substitutions. Each key is a recipe ingredient; the list
+# holds pantry-friendly swaps that the user might already have at home. Matching
+# is done fuzzily via find_ingredient_match so partial/typo names still resolve.
+SUBSTITUTIONS = {
+    "eggs": ["flax egg (1 tbsp flax + 3 tbsp water)", "mashed banana", "yogurt"],
+    "butter": ["olive oil", "coconut oil", "applesauce"],
+    "milk": ["oat milk", "almond milk", "yogurt + water", " evaporated milk + water"],
+    "cream": ["coconut milk", " evaporated milk", "blended tofu"],
+    "parmesan": ["pecorino", "grana padano", "nutritional yeast"],
+    "bacon": ["pancetta", "smoked tofu", "turkey bacon"],
+    "chicken breast": ["tofu", "chickpeas", "chicken thigh"],
+    "soy sauce": ["tamari", "coconut aminos", "worcestershire + salt"],
+    "sesame oil": ["olive oil", "neutral oil"],
+    "rice": ["quinoa", "couscous", "cauliflower rice", "barley"],
+    "bell pepper": ["zucchini", "carrot", "frozen pepper mix"],
+    "tomato": ["canned tomato", "sun-dried tomato", "tomato paste + water"],
+    "basil": ["oregano", "parsley", "spinach"],
+    "ginger": ["ground ginger", "galangal"],
+    "feta cheese": ["goat cheese", "ricotta salata", "cotija"],
+    "mozzarella": ["provolone", "fontina", "havarti"],
+    "cream cheese": ["greek yogurt", "mascarpone", "blended tofu + lemon"],
+    "yogurt": ["sour cream", "buttermilk", "kefir"],
+    "vanilla": ["vanilla extract sub (maple + cinnamon)", "almond extract"],
+    "baking powder": ["baking soda + cream of tartar", "self-rising flour"],
+    "brown sugar": ["white sugar + molasses", "coconut sugar", "maple syrup"],
+    "lime": ["lemon", "rice vinegar + zest"],
+    "lemon": ["lime", "vinegar + zest"],
+    "honey": ["maple syrup", "agave", "golden syrup"],
+    "chocolate": ["cocoa powder + butter", "carob chips"],
+    "ground beef": ["lentils", "plant-based crumble", "turkey mince"],
+    "black beans": ["kidney beans", "pinto beans", "lentils"],
+    "chickpea": ["white beans", "lentils", "edamame"],
+    "onion": ["shallot", "leek", "onion powder"],
+    "garlic": ["garlic powder", "shallot", "aspergillus-fermented black bean"],
+    "feta": ["cotija", "goat cheese"],
+    "heavy cream": ["coconut cream", "half-and-half + butter"],
+    "wine": ["broth + vinegar", "grape juice + vinegar"],
+    "mustard": ["horseradish", "wasabi + water"],
+    "maple syrup": ["honey", "agave", "golden syrup"],
+    "bread": ["tortilla", "pita", "rice cakes"],
+    "pasta": ["zoodles", "rice noodles", "shirataki"],
+    "sugar": ["honey", "maple syrup", "stevia"],
+    "olive oil": ["avocado oil", "neutral oil"],
+    "potato": ["sweet potato", "cauliflower", "turnip"],
+    "carrot": ["parsnip", "sweet potato", "zucchini"],
+}
+
+
+def find_substitutes(ingredient: str) -> list[str]:
+    """Return substitution suggestions for a missing recipe ingredient."""
+    for key, subs in SUBSTITUTIONS.items():
+        if find_ingredient_match(key, ingredient):
+            # Avoid suggesting the same word back
+            return [s.strip() for s in subs if s.strip().lower() != ingredient.lower()]
+    return []
+
+
+def build_have_set(user_ingredients: list[str]) -> set[str]:
+    """Flatten user ingredients into a lookup set for substitution resolution."""
+    return {ui.lower() for ui in user_ingredients}
+
+
+def resolve_substitutes(missing: list[str], user_ingredients: list[str]) -> list[tuple[str, list[str]]]:
+    """For each missing ingredient, return (ingredient, [swaps the user likely has])."""
+    have = build_have_set(user_ingredients)
+    out = []
+    for ing in missing:
+        subs = find_substitutes(ing)
+        usable = [s for s in subs if any(find_ingredient_match(h, s) for h in have)]
+        out.append((ing, usable))
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Terminal output helpers
 # ---------------------------------------------------------------------------
@@ -747,7 +1119,7 @@ def print_banner():
     print(c(banner, CYAN, BOLD))
 
 
-def print_recipe_card(result: dict, index: int, servings: int | None = None):
+def print_recipe_card(result: dict, index: int, servings: int | None = None, user_ingredients: list[str] | None = None):
     recipe = result["recipe"]
     matched = result["matched"]
     missing = result["missing"]
@@ -800,6 +1172,15 @@ def print_recipe_card(result: dict, index: int, servings: int | None = None):
     print(f"  {c('✅ Have:', GREEN)} {', '.join(matched)}")
     if missing:
         print(f"  {c('🛒 Need:', RED)} {', '.join(missing)}")
+        # Substitution suggestions for missing ingredients
+        if user_ingredients:
+            subs = resolve_substitutes(missing, user_ingredients)
+            shown = [(ing, usable) for ing, usable in subs if usable]
+            if shown:
+                lines = []
+                for ing, usable in shown:
+                    lines.append(f"{ing} → {', '.join(usable)}")
+                print(f"  {c('💡 Swap with what you have:', CYAN)} {'; '.join(lines)}")
     print(f"  {c('🏷️  Tags:', DIM)} {', '.join(display_recipe['tags'])}")
 
 
@@ -903,6 +1284,13 @@ def run_interactive():
     print()
 
     while True:
+        # Initialize per-loop state so commands like 'surprise'/'tag' work
+        # even before a first ingredient search has run.
+        ingredients = []
+        excludes = []
+        good_results = []
+        excluded_results = []
+
         try:
             raw = input(c("  🥕 Your ingredients: ", BOLD, GREEN)).strip()
         except (EOFError, KeyboardInterrupt):
@@ -918,6 +1306,52 @@ def run_interactive():
 
         if raw.lower() == "config":
             config = init_config_interactive()
+            continue
+
+        # Show favorites cookbook
+        if raw.lower() == "favorites":
+            print_favorites()
+            print(f"  {c('─' * 52, DIM)}\n")
+            continue
+
+        # Save a recipe: "save <name>"
+        if raw.lower().startswith("save "):
+            name = raw[5:].strip()
+            print(c(f"\n  {add_favorite(name)}\n", GREEN))
+            continue
+
+        # Remove from cookbook: "remove <name>"
+        if raw.lower().startswith("remove "):
+            name = raw[7:].strip()
+            print(c(f"\n  {remove_favorite(name)}\n", YELLOW))
+            continue
+
+        # Surprise me
+        if raw.lower() == "surprise":
+            pool = good_results or [r for r in match_recipes(ingredients, exclude=excludes) if not r["excluded"]]
+            if not pool:
+                pool = [{"recipe": r} for r in RECIPES]
+            pick = random.choice(pool)
+            print(f"\n  {c('🎲 SURPRISE!', BOLD, MAGENTA)}")
+            print_recipe_detail(pick["recipe"])
+            print(f"  {c('─' * 52, DIM)}\n")
+            continue
+
+        # Tag filter (e.g. "tag quick")
+        if raw.lower().startswith("tag "):
+            tag_filter = raw[4:].strip().lower()
+            # Search across current matches if a search ran, else the whole DB
+            base = good_results + excluded_results
+            if not base:
+                base = match_recipes(ingredients, exclude=excludes)
+            tag_results = [r for r in base if tag_filter in [t.lower() for t in r["recipe"]["tags"]]]
+            if not tag_results:
+                print(f"\n  {c(f'No matching recipes tagged {tag_filter}.', YELLOW)}\n")
+                continue
+            print(f"\n  {c('═══ 🏷️  RECIPES TAGGED ' + tag_filter.upper() + ' ═══', BOLD, MAGENTA)}")
+            for i, result in enumerate(tag_results[:5], 1):
+                print_recipe_card(result, i, user_ingredients=ingredients)
+            print(f"  {c('─' * 52, DIM)}\n")
             continue
 
         # Parse --exclude
@@ -963,7 +1397,7 @@ def run_interactive():
         if display_results:
             print(f"\n  {c('═══ 🎉 TOP RECIPE SUGGESTIONS ═══', BOLD, MAGENTA)}")
             for i, result in enumerate(display_results, 1):
-                print_recipe_card(result, i)
+                print_recipe_card(result, i, user_ingredients=ingredients)
 
         if excluded_results:
             print(f"\n  {c('── Recipes excluded by your filter:', YELLOW, DIM)}")
@@ -1011,6 +1445,12 @@ def run_cli(args: list[str]):
     category_filter = None
     meal_plan = False
     nutrition = False
+    tag_filter = None
+    surprise = False
+    save_recipe = None
+    remove_name = None
+    show_favorites = False
+    search_query = None
     i = 0
 
     # Load config for defaults
@@ -1055,6 +1495,24 @@ def run_cli(args: list[str]):
         elif args[i] == "--category" and i + 1 < len(args):
             category_filter = args[i + 1].strip().title()
             i += 2
+        elif args[i] == "--tag" and i + 1 < len(args):
+            tag_filter = args[i + 1].strip().lower()
+            i += 2
+        elif args[i] == "--surprise":
+            surprise = True
+            i += 1
+        elif args[i] == "--save" and i + 1 < len(args):
+            save_recipe = args[i + 1]
+            i += 2
+        elif args[i] == "--remove-favorite" and i + 1 < len(args):
+            remove_name = args[i + 1]
+            i += 2
+        elif args[i] == "--favorites":
+            show_favorites = True
+            i += 1
+        elif args[i] == "--search" and i + 1 < len(args):
+            search_query = args[i + 1]
+            i += 2
         elif args[i] == "--meal-plan":
             meal_plan = True
             i += 1
@@ -1084,6 +1542,12 @@ def run_cli(args: list[str]):
             print("  pantrychef --max-calories 400 chicken         # Filter by max calories")
             print("  pantrychef --min-calories 300 --max-calories 500  # Calorie range")
             print("  pantrychef --category Dinner chicken              # Filter by category")
+            print("  pantrychef --tag quick chicken,rice               # Filter by tag")
+            print("  pantrychef --surprise                            # Surprise me from matches")
+            print("  pantrychef --favorites                           # Show your saved cookbook")
+            print("  pantrychef --save 'Shakshuka'                   # Save a recipe to your cookbook")
+            print("  pantrychef --remove-favorite 'Shakshuka'        # Remove a recipe from cookbook")
+            print("  pantrychef --search curry                        # Free-text search recipes")
             print("  pantrychef --meal-plan                             # Generate weekly meal plan")
             print("  pantrychef --nutrition chicken,rice                # Show nutrition breakdown")
             print("  pantrychef --config                           # Set up pantry profile")
@@ -1135,6 +1599,34 @@ def run_cli(args: list[str]):
         print_daily_recipe(recipe, servings=servings)
         return
 
+    # --favorites: show the personal cookbook
+    if show_favorites:
+        print_favorites()
+        return
+
+    # --save / --remove-favorite: manage the personal cookbook
+    if save_recipe:
+        print(c(f"\n  {add_favorite(save_recipe)}\n", GREEN))
+        return
+    if remove_name:
+        print(c(f"\n  {remove_favorite(remove_name)}\n", YELLOW))
+        return
+
+    # --search: free-text search across names, tags, and ingredients
+    if search_query:
+        matches = search_recipes(search_query)
+        print_banner()
+        print(f"\n  {c('🔎 SEARCH RESULTS FOR', BOLD, MAGENTA)} {c(repr(search_query), BOLD)}")
+        if not matches:
+            print(f"  {c('No recipes matched your search.', YELLOW)}\n")
+            return
+        for i, recipe in enumerate(matches[:8], 1):
+            cal_str = f" — ~{recipe['calories_per_serving']} cal/serving" if "calories_per_serving" in recipe else ""
+            print(f"  {i}. {recipe['emoji']} {c(recipe['name'], BOLD)} — {recipe['category']} — {recipe['time']}{cal_str}")
+            print(f"     {c(', '.join(recipe['tags']), DIM)}")
+        print()
+        return
+
     if list_all:
         print_banner()
         print(f"\n  {c('📚 ALL RECIPES:', BOLD, CYAN)}\n")
@@ -1153,6 +1645,40 @@ def run_cli(args: list[str]):
                 return
         print(c(f"  ❌ Recipe '{show_detail}' not found. Try --list to see all recipes.", RED))
         return
+
+    # Surprise / tag handling must run before the interactive fallback so these
+    # modes work standalone (no ingredients required).
+    if surprise or tag_filter:
+        if not ingredients:
+            results = match_recipes([], exclude=excludes)
+        else:
+            results = match_recipes(ingredients, exclude=excludes)
+
+        if tag_filter:
+            results = [r for r in results if tag_filter in [t.lower() for t in r["recipe"]["tags"]]]
+
+        if surprise:
+            from random import choice as _choice
+            pool = [r for r in results if not r["excluded"]] or results
+            if not pool:
+                pool = [{"recipe": r} for r in RECIPES]
+            pick = _choice(pool)
+            print_banner()
+            print(f"\n  {c('🎲 SURPRISE!', BOLD, MAGENTA)}")
+            print_recipe_detail(pick["recipe"], servings=servings)
+            return
+
+        if tag_filter:
+            # Standalone tag browse (no ingredients): show the matching recipes
+            good_tags = [r for r in results if r["match_ratio"] >= 0.3 and not r["excluded"]] or results
+            print_banner()
+            print(f"\n  {c('🏷️  RECIPES TAGGED ' + tag_filter.upper(), BOLD, MAGENTA)}")
+            if not good_tags:
+                print(f"  {c('No recipes found with that tag.', YELLOW)}\n")
+                return
+            for i, result in enumerate(good_tags[:5], 1):
+                print_recipe_card(result, i, user_ingredients=ingredients)
+            return
 
     if not ingredients:
         # No args — start interactive
@@ -1193,6 +1719,11 @@ def run_cli(args: list[str]):
     if category_filter:
         print(f"  {c('Category:', BOLD)} {category_filter}")
 
+    if not ingredients:
+        # No args — start interactive
+        run_interactive()
+        return
+
     # Meal plan mode
     if meal_plan:
         run_meal_plan(good, ingredients, servings)
@@ -1220,7 +1751,7 @@ def run_cli(args: list[str]):
 
     print(f"\n  {c('═══ 🎉 TOP RECIPE SUGGESTIONS ═══', BOLD, MAGENTA)}")
     for i, result in enumerate(good[:5], 1):
-        print_recipe_card(result, i, servings=servings)
+        print_recipe_card(result, i, servings=servings, user_ingredients=ingredients)
 
     print()
 

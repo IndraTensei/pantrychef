@@ -26,6 +26,9 @@ A beautifully themed CLI recipe suggestion engine that matches recipes to the in
 - **🥗 Nutrition Summary** — `--nutrition` shows protein, carbs, fat, and fiber breakdowns in a table
 - **📂 Category Filter** — `--category Breakfast|Lunch|Dinner|Snack|Dessert` narrows results by meal type
 - **🏷️ v3.0.0** — latest version
+- **🍽️ Personal Cookbook** — save your favorite recipes with `--save` and list them with `--favorites` (persisted in your config)
+- **🔎 Free-Text Search** — `--search <keyword>` finds recipes by name, tag, or ingredient
+- **🏷️ v3.2.0** — latest version
 
 ---
 
@@ -115,6 +118,16 @@ $ pantrychef --category Dinner chicken,rice
 
 # Nutrition breakdown
 $ pantrychef --nutrition chicken,rice,garlic
+
+# Personal cookbook (favorites)
+$ pantrychef --save "Shakshuka"
+$ pantrychef --favorites
+$ pantrychef --remove-favorite "Shakshuka"
+
+# Free-text search across names, tags, and ingredients
+$ pantrychef --search curry
+$ pantrychef --search korean
+```
 
 # Weekly meal plan
 $ pantrychef --meal-plan chicken,rice,garlic,onion,tomato,bread,cheese
@@ -288,6 +301,13 @@ MIT License — use it, modify it, share it. Just be awesome.
 ---
 
 ## 📋 Changelog
+
+### v3.2.0
+- **Personal Cookbook** -- `--save <name>`, `--favorites`, and `--remove-favorite <name>` let you persist a list of favorite recipes in your config and recall them anytime
+- **Free-Text Search** -- `--search <keyword>` finds recipes across names, tags, and ingredients with relevance ranking
+- **5 new recipes** -- Korean Beef Bowl, Chickpea Coconut Curry, Shakshuka, Pad Thai, and Lentil Vegetable Soup (33 total)
+- **Bug fix** -- recipe name resolution now picks the best fuzzy match instead of the first over a low threshold, so 'Korean Beef Bowl' no longer mismatched to an earlier recipe
+- Bumped version to 3.2.0
 
 ### v3.0.0
 - **5 new recipes** -- Thai Green Curry, Mediterranean Chickpea Bowl, Banana Oat Muffins, Black Bean Tacos, Minestrone Soup (25 total)
